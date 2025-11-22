@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum CategoriaScadenza {
+  FISCALE
+  ASSICURAZIONE
+  FORNITORE
+  PERSONALE
+  ALTRO
+}
+
+enum StatoScadenza {
+  ATTIVA
+  PAGATA
+  ANNULLATA
+}
+
+model Scadenza {
+  id           Int              @id @default(autoincrement())
+  titolo       String
+  descrizione  String?
+  dataScadenza DateTime
+  categoria    CategoriaScadenza
+  importo      Float?
+  stato        StatoScadenza    @default(ATTIVA)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
